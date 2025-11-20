@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Registro / Acceso</h1>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="voluntariado.html">Voluntariado</a>
+    <a href="donaciones.html">Donaciones</a>
+    <a href="noticias.html">Noticias</a>
+</nav>
+
+<section>
+    <h2>Iniciar Sesión</h2>
+
+    <form onsubmit="return validar();">
+        <label>Usuario:</label><br>
+        <input type="text" id="usuario"><br><br>
+
+        <label>Contraseña:</label><br>
+        <input type="password" id="clave"><br><br>
+
+        <button type="submit">Acceder</button>
+    </form>
+
+    <p id="mensaje" style="color:red;"></p>
+</section>
+
+<script>
+function validar() {
+    let user = document.getElementById("usuario").value;
+    let pass = document.getElementById("clave").value;
+
+    if (user === "admin" && pass === "1234") {
+        window.location.href = "index.html";
+        return false;
+    } else {
+        document.getElementById("mensaje").innerText = "Usuario o contraseña incorrectos.";
+        return false;
+    }
+}
+</script>
+
+<footer>
+    © 2025 Dejando Huella
+</footer>
+
+</body>
+</html>
